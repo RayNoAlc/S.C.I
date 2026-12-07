@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resumo Prova 4 — Saúde Coletiva I</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d1117;
+    --surface: #161b22;
+    --surface2: #1c2330;
+    --border: #30363d;
+    --text: #e6edf3;
+    --muted: #8b949e;
+    --accent1: #a78bfa;   /* roxo — Cariologia e Ação do Flúor */
+    --accent2: #3dd68c;   /* verde — Fluoretação Coletiva e Vigilância */
+    --accent3: #38bdf8;   /* azul/ciano — Dentifrícios, APF e Toxicidade */
+    --accent-orange: #f59e0b;
+    --accent-red: #ff7b72;
+    --cap1: #a78bfa;
+    --cap2: #3dd68c;
+    --cap3: #38bdf8;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 15px; line-height: 1.7; }
+
+  .hero { background: linear-gradient(135deg, #0d1117 0%, #151a2d 50%, #0d1117 100%); border-bottom: 1px solid var(--border); text-align: center; padding: 60px 24px 48px; position: relative; overflow: hidden; }
+  .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(167,139,250,.12) 0%, transparent 70%); }
+  .hero-label { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--accent1); margin-bottom: 16px; position: relative; }
+  .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 5vw, 3rem); font-weight: 900; color: #fff; line-height: 1.15; position: relative; }
+  .hero h1 span { color: var(--accent1); }
+  .hero-sub { margin-top: 12px; color: var(--muted); font-size: 14px; position: relative; }
+  .chapters-nav { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 32px; position: relative; }
+  .chapters-nav a { padding: 6px 16px; border-radius: 20px; border: 1px solid var(--border); color: var(--muted); text-decoration: none; font-size: 13px; font-weight: 500; transition: all .2s; display: inline-flex; align-items: center; gap: 6px; }
+  .chapters-nav a:hover { background: var(--surface); color: var(--text); border-color: var(--accent1); }
+
+  .container { max-width: 900px; margin: 0 auto; padding: 48px 24px; }
+
+  .chapter-block { margin-bottom: 64px; scroll-margin-top: 24px; }
+  .chapter-header { display: flex; align-items: center; gap: 16px; margin-bottom: 32px; padding-bottom: 20px; border-bottom: 1px solid var(--border); }
+  .chapter-num { font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); }
+  .chapter-title { font-family: 'Playfair Display', serif; font-size: 1.7rem; font-weight: 700; }
+  .chapter-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+
+  .section { margin-bottom: 28px; }
+  .section-title { font-size: 11px; letter-spacing: 2.5px; text-transform: uppercase; font-family: 'DM Mono', monospace; font-weight: 500; color: var(--muted); margin-bottom: 12px; padding-left: 12px; border-left: 2px solid var(--border); }
+
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 18px 20px; margin-bottom: 10px; }
+  .card-title { font-weight: 600; font-size: 14px; color: #fff; margin-bottom: 8px; display: flex; align-items: center; gap: 8px; }
+  .card-title::before { content: ''; display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--accent1); flex-shrink: 0; }
+  .card p, .card li { color: #c9d1d9; font-size: 14px; }
+  .card ul, .card ol { padding-left: 18px; }
+  .card li { margin-bottom: 4px; }
+
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+  @media (max-width: 640px) { .grid2, .grid3 { grid-template-columns: 1fr; } }
+
+  .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 10px; margin: 12px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+  th { background: var(--surface2); color: var(--muted); text-transform: uppercase; font-size: 11px; letter-spacing: 1px; padding: 10px 14px; text-align: left; font-family: 'DM Mono', monospace; font-weight: 500; }
+  td { padding: 10px 14px; border-top: 1px solid var(--border); color: #c9d1d9; }
+  tr:hover td { background: rgba(255,255,255,0.02); }
+
+  .tip, .warn, .important, .macete { border-radius: 10px; padding: 14px 18px; margin: 14px 0; font-size: 13.5px; }
+  .tip { background: rgba(61,214,140,0.08); border: 1px solid rgba(61,214,140,0.3); }
+  .tip-label { display:block; font-weight:600; color: var(--accent2); margin-bottom: 5px; font-size: 12px; }
+  .warn { background: rgba(245,158,11,0.08); border: 1px solid rgba(245,158,11,0.3); }
+  .warn-label { display:block; font-weight:600; color: var(--accent-orange); margin-bottom: 5px; font-size: 12px; }
+  .important { background: rgba(255,123,114,0.08); border: 1px solid rgba(255,123,114,0.3); }
+  .important-label { display:block; font-weight:600; color: var(--accent-red); margin-bottom: 5px; font-size: 12px; }
+  .macete { background: linear-gradient(135deg, rgba(167,139,250,0.1), rgba(56,189,248,0.06)); border: 1px solid rgba(167,139,250,0.3); }
+  .macete-label { display:block; font-weight:600; color: var(--accent1); margin-bottom: 5px; font-size: 12px; }
+
+  .flow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 14px 0; }
+  .flow-step { background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 8px 14px; font-size: 13px; font-weight: 500; }
+  .flow-arrow { color: var(--muted); font-size: 16px; }
+
+  .code-badge { font-family: 'DM Mono', monospace; font-size: 12px; background: rgba(255,255,255,0.06); padding: 2px 6px; border-radius: 4px; color: #fff; font-weight: 600; }
+</style>
+  <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+
+<div class="hero">
+  <div class="hero-label">S.C.I · Saúde Coletiva Inteligente · Odontologia em Saúde Coletiva</div>
+  <h1>Resumo Completo<br><span>Prova 4</span></h1>
+  <div class="hero-sub">Cariologia e Ação do Flúor · Fluoretação das Águas e Heterocontrole · Dentifrícios, Fluorterapia Tópica e Toxicidade</div>
+  <div class="chapters-nav">
+    <a href="#cap1"><i class="ph ph-flask"></i> Cariologia e Ação do Flúor</a>
+    <a href="#cap2"><i class="ph ph-drop"></i> Fluoretação Coletiva e Vigilância</a>
+    <a href="#cap3"><i class="ph ph-shield-plus"></i> Dentifrícios, APF e Toxicidade</a>
+  </div>
+</div>
+
+<div class="container">
+
+<!-- CAPÍTULO 1 -->
+<div id="cap1" class="chapter-block">
+  <div class="chapter-header">
+    <span class="chapter-dot" style="background:var(--cap1)"></span>
+    <div>
+      <div class="chapter-num">Capítulo 01</div>
+      <div class="chapter-title" style="color:var(--cap1)">Cariologia, Biofilme e Mecanismo de Ação do Flúor</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">1.1 Biofilme Dentário, Camada de Hidratação e Película Adquirida</div>
+    <div class="card">
+      <div class="card-title">Organização e Estrutura do Biofilme</div>
+      <p>Biofilmes microbianos são comunidades celulares aderidas a uma superfície biótica (dentes, mucosas) ou abiótica (tubos e mangueiras odontológicas) e envoltas por uma matriz polimérica extracelular em ambiente com líquido.</p>
+      <ul>
+        <li><b>Composição do biofilme dental:</b> Biomassa densa, não calcificada, formada por bactérias envolvidas por matriz intercelular de polissacarídeos (<b>75% do volume</b>) e pelo fluido do biofilme.</li>
+        <li><b>Porção orgânica da matriz:</b> Principalmente polissacarídeos produzidos pelas bactérias (glucanos e frutanos), além de proteínas, glicoproteínas, lipídeos salivares e derivados da dieta.</li>
+        <li><b>Porção inorgânica:</b> Íons cálcio, fosfato, sódio, potássio e flúor vindos da saliva e do fluido gengival.</li>
+        <li><b>Vantagens biológicas para as bactérias:</b> Reduz a penetração de antimicrobianos (antibióticos, antissépticos), permite inativação enzimática de agentes agressores e facilita a circulação de água, oxigênio e nutrientes por canais de fluido.</li>
+      </ul>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <div class="card-title">Camada de Hidratação</div>
+        <p>A superfície da hidroxiapatita do esmalte tem carga <b>negativa</b> devido aos grupos fosfato (<span class="code-badge">PO₄³⁻</span>) mais próximos da superfície. Isso atrai íons positivos da saliva (<span class="code-badge">Ca²⁺</span>, <span class="code-badge">Na⁺</span>, <span class="code-badge">K⁺</span>), formando a camada de hidratação.</p>
+      </div>
+      <div class="card">
+        <div class="card-title">Película Adquirida do Esmalte</div>
+        <p>Filme orgânico muito delgado e <b>acelular</b> formado por glicoproteínas salivares (mucina, IgAs), fosfoproteínas e lipídeos atraídos pelo cálcio da camada de hidratação. <b>Não é removida pela escovação comum</b> porque se embrenha entre os prismas de esmalte (exige profilaxia abrasiva, reformando-se imediatamente).</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Funções da Película Adquirida e Mecanismos de Aderência</div>
+      <ul>
+        <li><b>Funções da película adquirida:</b> Lubrificação (reduz atrito e abrasão mastigatória), prevenção do ressecamento do esmalte, proteção contra cárie e erosão ácida, e adesão seletiva da microbiota pioneira. Os microrganismos <b>não</b> colonizam diretamente o esmalte mineralizado, mas sim a película adquirida.</li>
+        <li><b>Três mecanismos principais de aderência:</b> (1) interação específica entre adesinas proteicas das fímbrias/fibrilas e receptores glicoproteicos da película; (2) ponte eletrostática mediada por íons <span class="code-badge">Ca²⁺</span> (bactéria e glicoproteína têm carga negativa); (3) síntese de glucanos via glucosiltransferase (GTF).</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">1.2 Sucessão Microbiana e Polissacarídeos do Biofilme</div>
+    <div class="card">
+      <div class="card-title">Colonização Inicial, Coagregação e Adaptação Acidúrica</div>
+      <ul>
+        <li><b>Colonizadores pioneiros:</b> <i>S. salivarius</i>, <i>S. oralis</i>, <i>S. mitis</i>, <i>S. sanguinis</i> e <i>S. gordonii</i> representam <b>95% dos estreptococos</b> e <b>60% a 80%</b> da microbiota total inicial (além de <i>Actinomyces sp</i> e <i>Fusobacterium sp</i>).</li>
+        <li><b>Proporção de <i>Streptococcus mutans</i>:</b> Na microbiota inicial representa apenas <b>2% ou menos</b>; em placa cariogênica com alta frequência de sacarose sobe para <b>10% a 18%</b> dos estreptococos.</li>
+        <li><b>Maturação e metabolismo:</b> Bactérias sem afinidade à película aderem por coagregação (homotípica ou heterotípica) aos colonizadores primários. O espessamento reduz o O₂ disponível. Em repouso, a placa gera pequenos teores de ácido acético e fórmico; exposta à sacarose, gera grandes volumes de <b>ácido lático</b>. São necessários cerca de <b>2 dias</b> de maturação de placa para resposta ácida intensa ao desafio cariogênico.</li>
+        <li><b>Patógenos acidogênicos e acidúricos:</b> <i>S. mutans</i>, <i>S. sobrinus</i> e <i>Lactobacillus spp.</i> (<i>casei, fermentum, rhamnosus, gasseri</i>) produzem ácido e sobrevivem/metabolizam em pH baixo.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Polissacarídeos Extracelulares (PEC) vs Intracelulares (PIC)</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Tipo</th><th>Nome e Ligações</th><th>Enzima / Substrato</th><th>Função e Degradação</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>PEC — Glucano insolúvel</b></td>
+              <td><b>Mutano</b> (alfa 1-3)</td>
+              <td>Glucosiltransferase (GTF) · <b>Sacarose</b></td>
+              <td>Estrutura gelatinosa da matriz do biofilme; concentra ácidos na interface esmalte-placa e impede ação tampão salivar. Degradado por mutanase (<b>não produzida no biofilme</b>; remoção apenas mecânica).</td>
+            </tr>
+            <tr>
+              <td><b>PEC — Glucano solúvel</b></td>
+              <td><b>Dextrano</b> (alfa 1-6)</td>
+              <td>Glucosiltransferase (GTF) · <b>Sacarose</b></td>
+              <td>Reserva energética e adesão. Solúvel em água; degradado por dextranase entre refeições.</td>
+            </tr>
+            <tr>
+              <td><b>PEC — Frutano solúvel</b></td>
+              <td><b>Levano</b> (beta 2-6)</td>
+              <td>Frutosiltransferase (FTF) · <b>Sacarose</b></td>
+              <td>Reserva energética solúvel em menor proporção que glucanos; degradado por levanase entre refeições.</td>
+            </tr>
+            <tr>
+              <td><b>PIC — Polissacarídeo intracelular</b></td>
+              <td><b>Glicogênio</b></td>
+              <td><b>Qualquer açúcar</b> conversível em glicose (glicose, lactose, maltose, sacarose)</td>
+              <td>Reserva energética intracelular para produção de ácido nos intervalos entre refeições.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="warn">
+      <span class="warn-label">Pegadinha clássica de prova: DES-RE fisiológico e locais de cárie</span>
+      <ul>
+        <li>O processo de desmineralização e remineralização (DES-RE) é <b>fisiológico e onipresente</b>. Enquanto permanecer no nível subclínico (sem lesão visível), não caracteriza doença ativa necessitando intervenção restauradora.</li>
+        <li>Lesões de cárie ocorrem apenas em áreas de <b>estagnação de biofilme</b>: margem gengival, superfícies proximais e fóssulas e fissuras oclusais.</li>
+        <li>A transformação de biofilme saudável em cariogênico depende de fatores do biofilme (PEC/PIC), do hospedeiro (erupção, fatores retentivos como restauração mal adaptada/apinhamento, hipossalivação) e externos (frequência de açúcar na dieta e desorganização mecânica).</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">1.3 Tecidos Dentários, pH Crítico e Mecanismo de Ação do Flúor</div>
+    <div class="grid2">
+      <div class="card">
+        <div class="card-title">Composição e Hidroxiapatita Biológica</div>
+        <ul>
+          <li><b>Esmalte:</b> 95% hidroxiapatita (HA), 3% água (fluido interprismático) e 2% substâncias orgânicas. <b>pH crítico = 5,5</b>.</li>
+          <li><b>Dentina:</b> 75% HA, 5% água e 20% matriz orgânica + túbulos dentinários. Possui maior teor de <b>carbonato (até 6%)</b>, tornando-se mais solúvel: <b>pH crítico ~ 6,3</b>.</li>
+          <li><b>Substituintes na HA biológica:</b> Cálcio substituído por sódio (~1%); fosfato substituído por <b>carbonato (3% a 6%)</b>, que aumenta a solubilidade; hidroxila substituída por <b>flúor</b> (fluoridroxiapatita), que reduz a solubilidade.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-title">O que faz o Flúor no Desafio Ácido</div>
+        <p>O efeito anticárie do flúor é <b>local (tópico)</b> e depende de sua presença constante nos fluidos bucais (saliva e fluido do biofilme). Ele <b>não evita</b> acúmulo de biofilme nem fermentação bacteriana.</p>
+        <ul>
+          <li>Quando o pH cai entre <b>5,5 e 4,5</b> na presença de flúor, a HA se dissolve, mas simultaneamente ocorre reposição mineral como <b>fluoridroxiapatita (FA)</b>, cujo pH crítico é <b>4,5</b>.</li>
+          <li>Abaixo de <b>pH 4,5</b>, tanto a HA quanto a FA se dissolvem (há perda mineral líquida mesmo com flúor).</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Tabela Físico-Química: pH do Meio x Presença de Flúor</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>pH do Meio</th><th>Flúor na Saliva</th><th>Dissolução de HA</th><th>Formação de FA</th><th>Dissolução de FA</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><span class="code-badge">7,0</span></td><td>Não</td><td>Não</td><td>Não</td><td>Não</td></tr>
+            <tr><td><span class="code-badge">7,0</span></td><td>Sim</td><td>Não</td><td>Sim</td><td>Não</td></tr>
+            <tr><td><span class="code-badge">6,5 a 5,5</span></td><td>Não</td><td>Não</td><td>Não</td><td>Não</td></tr>
+            <tr><td><span class="code-badge">6,5 a 5,5</span></td><td>Sim</td><td>Não</td><td>Sim</td><td>Não</td></tr>
+            <tr><td><span class="code-badge">5,5 a 4,5</span></td><td>Não</td><td>Sim</td><td>Não</td><td>Não</td></tr>
+            <tr><td><span class="code-badge">5,5 a 4,5</span></td><td>Sim</td><td>Sim</td><td>Sim</td><td>Não</td></tr>
+            <tr><td><span class="code-badge">&lt; 4,5</span></td><td>Indiferente</td><td>Sim</td><td>Não</td><td>Sim</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Reservatório de Fluoreto de Cálcio (CaF₂) e Fatores de Formação</div>
+      <p>Concentrações tópicas <b>iguais ou superiores a 100 ppm F</b> formam glóbulos de <span class="code-badge">CaF₂</span> na superfície dentária (água a 0,7 ppm não forma CaF₂). O mecanismo funciona em ciclo:</p>
+      <ol>
+        <li>Aplicação tópica (&ge; 100 ppm) forma glóbulos de CaF₂ sobre o dente.</li>
+        <li>Íons Ca²⁺ e proteínas salivares recobrem o CaF₂ com uma camada protetora de fosfato de cálcio (<span class="code-badge">CaHPO₄</span>).</li>
+        <li>Na queda de pH após ingestão de açúcar, o CaHPO₄ se solubiliza e expõe o CaF₂.</li>
+        <li>O CaF₂ libera íons F⁻ reduzindo a DES e ativando a RE (formação de FA).</li>
+        <li>Quando o pH normaliza, o CaF₂ restante é novamente recoberto por CaHPO₄ e proteínas. No verniz (22.600 ppm), essa reserva dura de semanas a até <b>6 meses</b>.</li>
+      </ol>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Fator / Condição</th><th>Efeito na Formação de CaF₂</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Concentração de flúor da aplicação</td><td><b>Maior</b> (diretamente proporcional)</td></tr>
+            <tr><td>pH do meio durante a aplicação</td><td><b>Menor o pH</b>, maior a formação de CaF₂</td></tr>
+            <tr><td>Tempo de aplicação</td><td><b>Maior</b> (diretamente proporcional)</td></tr>
+            <tr><td>Estrutura mineralizada</td><td><b>Maior na dentina</b> do que no esmalte</td></tr>
+            <tr><td>Tempo de erupção</td><td><b>Maior no dente recém-erupcionado</b></td></tr>
+            <tr><td>Condição dentária</td><td><b>Maior no dente com lesão de cárie</b> (esmalte poroso)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CAPÍTULO 2 -->
+<div id="cap2" class="chapter-block">
+  <div class="chapter-header">
+    <span class="chapter-dot" style="background:var(--cap2)"></span>
+    <div>
+      <div class="chapter-num">Capítulo 02</div>
+      <div class="chapter-title" style="color:var(--cap2)">Fluoretação das Águas, Heterocontrole e Métodos Coletivos</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">2.1 Descoberta Histórica e Concentração Ótima por Temperatura</div>
+    <div class="card">
+      <div class="card-title">Linha do Tempo: Da Fluorose Endêmica à Fluoretação Artificial</div>
+      <ul>
+        <li><b>1911 (Colorado Springs, EUA):</b> Frederick McKay observou manchas no esmalte de crianças nascidas/criadas no local ("Manchas do Colorado").</li>
+        <li><b>1916 (McKay &amp; G.V. Black):</b> Descartaram idade, sexo, raça e nutrição; ligaram o manchamento à água subterrânea e notaram que essas crianças tinham <b>menos cárie</b>.</li>
+        <li><b>1928–1931 (Arkansas / Bauxite):</b> McKay associou 3 cidades à mesma ETA; em 1931, o químico <b>H.V. Churchill / Petrey (ALCOA)</b> detectou <b>13,7 ppm de flúor</b> na água de Bauxite.</li>
+        <li><b>1942 (H. Trendley Dean — Estudo das 21 Cidades):</b> Definiu a curva benefício/risco em ~<b>1,0 ppm F</b>: máxima redução de cárie sem fluorose de relevância em saúde pública ("concentração ótima" não significa zero fluorose, mas melhor balanço benefício/risco).</li>
+        <li><b>1957 (Galagan &amp; Vermillion):</b> Inseriram a <b>temperatura média anual</b> no cálculo (em locais quentes bebe-se mais água, logo exige-se menor ppm). Faixa americana: <b>0,7 a 1,2 ppm F</b>.</li>
+        <li><b>Início da fluoretação artificial:</b> EUA (Grand Rapids, Michigan, <b>1945</b>), Canadá (Brantford, Ontário, <b>1946</b>) e Brasil (<b>Baixo Guandu, ES, 1953</b>).</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Consenso Técnico CECOL/USP (2011) para o Brasil (0,45 a 0,94 ppm F)</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Média das Temperaturas Máximas Anuais</th><th>Teor de Flúor (ppm ou mg F/L)</th><th>Benefício (cárie) / Risco (fluorose)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Abaixo de <b>26,3 ºC</b></td><td><span class="code-badge">0,65 a 0,94</span></td><td>Máximo benefício / Baixo risco</td></tr>
+            <tr><td>Entre <b>26,3 ºC e 32,5 ºC</b></td><td><span class="code-badge">0,55 a 0,84</span></td><td>Máximo benefício / Baixo risco</td></tr>
+            <tr><td>Acima de <b>32,5 ºC</b></td><td><span class="code-badge">0,45 a 0,74</span></td><td>Máximo benefício / Baixo risco</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">2.2 Paradigma Atual, Cobertura e Efetividade no Brasil</div>
+    <div class="grid2">
+      <div class="card">
+        <div class="card-title">Cobertura Mundial e Nacional</div>
+        <ul>
+          <li><b>EUA:</b> Maior população absoluta fluoretada (~209 milhões, ~63% do país).</li>
+          <li><b>Brasil:</b> <b>2º maior sistema do mundo</b> (~76% da população, >150 milhões de pessoas em 2017; obrigatória por lei nacional — Lei 6.050/1974).</li>
+          <li><b>100% de cobertura:</b> Singapura e Hong Kong (Brunei 95%, Austrália 90%, Irlanda 73%).</li>
+        </ul>
+      </div>
+      <div class="card">
+        <div class="card-title">Por que a Água Fluoretada Funciona</div>
+        <ul>
+          <li>Ação <b>tópica constante</b> pela água bebida e pelos <b>alimentos cozidos com água fluoretada</b> (ex.: arroz e feijão — Lima et al., 2019), elevando F⁻ na saliva e no fluido do biofilme.</li>
+          <li>O efeito dura <b>apenas enquanto usada</b>: ao interromper ou mudar de cidade, o padrão de cárie iguala-se ao de áreas não fluoretadas.</li>
+          <li>Estudo de 1955 comparando pastilhas (dissolvidas na boca) vs pílulas (engolidas) confirmou superioridade da via local.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Eficácia, Efetividade Contemporânea e Custo-Benefício (FAAP)</div>
+      <ul>
+        <li><b>Era pré-dentifrícios fluoretados:</b> Redução de <b>50% a 60%</b> na prevalência de cárie, 80% menos extrações de primeiros molares, 6 vezes mais crianças livres de cárie e ~95% menos cáries proximais ântero-superiores.</li>
+        <li><b>Era pós-dentifrícios fluoretados:</b> Nos EUA, Brunelle (1990) achou diferença de ~18%. No <b>Brasil</b>, estudos recentes mostram que a água fluoretada ainda reduz em <b>32,3% a 33,3%</b> o CPO-D (Cruz &amp; Narvai 2018: CPO-D 1,8 vs 2,60; SB Brasil 2003: 33,3%), beneficiando proporcionalmente mais populações de menor renda e maior desigualdade social.</li>
+        <li><b>SB Brasil 2003 por porte populacional:</b> Municípios &lt; 5 mil hab tinham CPO-D 3,43 vs 1,97 em &ge; 100 mil hab (média Brasil 2,78).</li>
+        <li><b>Custo anual per capita da FAAP:</b> Varia de <b>US$ 0,14</b> (cidades grandes de 520 mil hab) a <b>US$ 7,35</b> (&lt; 2 mil hab), evitando em média <b>US$ 174,40</b> em tratamento odontológico por criança de 3 a 12 anos.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">2.3 Controle Operacional vs Heterocontrole, Fluorose Endêmica e Sal</div>
+    <div class="card">
+      <div class="card-title">Controle Operacional x Vigilância (Heterocontrole — Narvai, 1982)</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Critério</th><th>Controle Operacional</th><th>Heterocontrole (Vigilância)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>Quem executa</b></td><td>A própria empresa de saneamento (na ETA).</td><td>Instituição pública ou entidade <b>independente</b> da empresa de saneamento (Secretaria de Saúde, Vigiagua/LACEN, universidades).</td></tr>
+            <tr><td><b>Onde coleta</b></td><td>Na Estação de Tratamento de Água (ETA).</td><td>Na <b>ponta da rede</b> (torneiras de UBSs próximas e distantes das ETAs).</td></tr>
+            <tr><td><b>Objetivo</b></td><td>Operar e corrigir o processo de dosagem na estação.</td><td>Garantir ao consumidor teores ideais sem subdosagem nem toxicidade crônica.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li><b>Exemplos de heterocontrole no Paraná:</b> Rede Vigiagua / LACEN-PR (12 laboratórios); Maringá (2010) teve <b>86%</b> das amostras adequadas; 15ª Regional de Saúde 79,5% (2010) e 70% (2018); Ponta Grossa teve 2/3 fora do padrão ideal (13,4% &gt; 1,1 ppm); Cascavel/UNIOESTE (6 UBSs, 2022/23) teve 63,9% a 80,6% na faixa ideal (2024–2026: 63,89% adequadas entre 0,55 e 0,84 mg/L).</li>
+        <li><b>Transparência:</b> Caso a empresa de saneamento não informe os dados, o Conselho Municipal de Saúde e o Ministério Público podem ser acionados.</li>
+      </ul>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <div class="card-title">Fluorose Endêmica Natural no Brasil</div>
+        <p>Ocorre por captação de água subterrânea (poços profundos) com excesso natural de flúor: <b>Pereira Barreto/SP</b> (2,5 a <b>17,5 ppm</b>), Icém/SP (2,6 a 4,0 mg/L), Urussanga/SC (1,2 a 5,6 mg/L), Faxinal do Soturno/RS (1,8 mg/L), Nova Venécia/ES (até 7,1 ppm), distritos rurais de MG (2,2 a 3,9 mg/L) e Olho D'água/CE (2 a 3 mg/L).</p>
+      </div>
+      <div class="card">
+        <div class="card-title">Fluoretação do Sal (Alternativa Coletiva)</div>
+        <p>Pioneira: <b>Suíça</b> (também França, Alemanha, México, Colômbia). Estudo clássico em 4 cidades da <b>Colômbia (1965–1972)</b> mostrou redução de CPO-D de <b>60%</b> em San Pedro (água com NaF), <b>49,68%</b> em Montebello (sal com NaF), <b>48,37%</b> em Armênia (sal com CaF₂) e apenas 4% em Don Matías (controle).</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CAPÍTULO 3 -->
+<div id="cap3" class="chapter-block">
+  <div class="chapter-header">
+    <span class="chapter-dot" style="background:var(--cap3)"></span>
+    <div>
+      <div class="chapter-num">Capítulo 03</div>
+      <div class="chapter-title" style="color:var(--cap3)">Dentifrícios, Fluorterapia Tópica Profissional e Toxicidade</div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">3.1 Dentifrícios Fluoretados: Formulação, Abrasivos e Regulamentação</div>
+    <div class="card">
+      <div class="card-title">Importância Epidemiológica e Normas ANVISA / FDI</div>
+      <ul>
+        <li>Meio mais racional de uso do flúor: combina <b>desorganização mecânica do biofilme</b> com liberação tópica de F⁻ nos remanescentes de placa. Nadanovsky &amp; Sheiham (1995) e Jaime Cury (Piracicaba vs Iracemápolis a partir de 1989) mostraram papel decisivo no declínio da cárie (redução de até <b>38%</b> em ensaios clínicos).</li>
+        <li><b>Marco no Brasil:</b> Até 1988, apenas 25% eram fluoretados; em <b>1989</b> surgiu a primeira regulamentação e o creme dental líder (Kolynos, 50% das vendas) foi fluoretado. A <b>Resolução ANVISA 79/2000</b> fixa o teto de <b>1.500 ppm F</b>.</li>
+        <li><b>Critérios técnicos (Cury / FDI):</b> Máximo <b>1.500 ppm</b> de fluoreto total (FT); mínimo <b>1.000 ppm</b> de flúor quimicamente solúvel (FST) em amostra fresca; mínimo <b>800 ppm</b> de F solúvel após <b>2 anos</b> de fabricação.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">MFP + Carbonato de Cálcio vs NaF + Sílica Hidratada</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Critério</th><th>Monofluorfosfato de Sódio (Na₂FPO₃ / MFP)</th><th>Fluoreto de Sódio (NaF)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><b>Abrasivo compatível</b></td><td><b>Carbonato de cálcio (CaCO₃)</b> — calcário</td><td><b>Sílica hidratada (SiO₂)</b> — quartzito</td></tr>
+            <tr><td><b>Biodisponibilidade</b></td><td>Ligação covalente com fosfato; depende de <b>enzimas salivares (fosfatases)</b> para liberar F⁻.</td><td>Íon flúor <b>livre e imediato</b> desde o primeiro segundo da escovação.</td></tr>
+            <tr><td><b>Estabilidade e custo</b></td><td><b>2 a 3x mais barato</b> (90% dos dentifrícios no Brasil e distribuído pelo SUS); perde F solúvel se armazenado por muito tempo ou no calor.</td><td>Alta estabilidade química em calor/tempo com sílica, porém mais caro e <b>incompatível com CaCO₃</b> (forma CaF₂ inativo dentro do tubo).</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Composição Básica e Abrasividade (RDA) dos Dentifrícios</div>
+      <div class="grid2">
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Componente</th><th>Função e Exemplos</th><th>%</th></tr></thead>
+            <tbody>
+              <tr><td><b>Abrasivo</b></td><td>Limpeza e polimento (CaCO₃, SiO₂)</td><td>20–50%</td></tr>
+              <tr><td><b>Umectante</b></td><td>Evita ressecamento (glicerina, sorbitol)</td><td>20–40%</td></tr>
+              <tr><td><b>Água (H₂O)</b></td><td>Veículo solvente</td><td>20–35%</td></tr>
+              <tr><td><b>Detergente</b></td><td>Reduz tensão superficial (LSS)</td><td>1–3%</td></tr>
+              <tr><td><b>Ligante/Aglutinante</b></td><td>Evita separação fases (carboximetilcelulose)</td><td>1–2%</td></tr>
+              <tr><td><b>Flavorizante/Edulc.</b></td><td>Sabor e dulçor (sacarina, xilitol)</td><td>1–2%</td></tr>
+              <tr><td><b>Conservante</b></td><td>Antimicrobiano (parabenos, benzoatos)</td><td>0,05–0,5%</td></tr>
+              <tr><td><b>Terapêuticos</b></td><td>Flúor, triclosan, pirofosfato, nitrato K⁺</td><td>0,4–1,0%</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="card" style="margin-bottom:0">
+          <div class="card-title">Dados Clínicos sobre Abrasivos e RDA</div>
+          <ul>
+            <li>Sem abrasivo, 81% dos voluntários abandonam o uso em 3 meses por manchamento da película adquirida.</li>
+            <li>Dureza Mohs: esmalte ~<b>5</b>; sílica hidratada até <b>7</b>; dentina é <b>5 a 6x menos dura</b> que o esmalte (evitar alta abrasividade em exposição radicular).</li>
+            <li>Classificação RDA de 100 dentifrícios brasileiros: <b>&lt; 50</b> (baixo, 31% do mercado), <b>50–100</b> (médio, 49%) e <b>&gt; 100</b> (alto, 20%).</li>
+            <li><b>Dica clínica:</b> Iniciar a escovação pela face <b>oclusal</b> prioriza o sítio mais suscetível enquanto a pasta ainda está mais concentrada, diluindo-se pela saliva antes de atingir regiões cervicais.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="tip">
+      <span class="tip-label">Prescrição Infantil de Dentifrícios e Janela Crítica de Fluorose</span>
+      <ul>
+        <li><b>Concentração ideal:</b> <b>1.000 a 1.500 ppm F</b> para todas as idades, pelo menos <b>2x/dia</b> (até 15 min após as refeições). Dentifrícios de 500 ppm são <b>menos efetivos</b> no controle de lesões ativas e, sem controle de quantidade, também causam excesso de dose.</li>
+        <li><b>Quantidade por idade:</b> Menores de 2 anos = <b>grão de arroz (~0,1–0,15 g)</b>; de 2 a 4 anos = <b>grão de ervilha (~0,3 g)</b>; de 5 a 7 anos = <b>técnica transversal</b> com foco no 1º molar permanente; supervisão obrigatória até ~<b>8 anos</b>.</li>
+        <li><b>Risco de fluorose (Burt, 1992):</b> Janela crítica dos incisivos permanentes entre <b>15 e 30 meses</b>. De 1 a 3 anos, <b>81%</b> do flúor ingerido vem do dentifrício; crianças de 2–3 anos ingerem cerca de <b>48%</b> da pasta na escova. Limite diário seguro de Burt: <b>0,05 a 0,07 mg F/kg/dia</b> (em criança de 15 kg = 0,9 mg/dia; 1 g de pasta 1.100 ppm tem 1,1 mg F, logo 48% ingerido = 0,5 mg em uma única escovação).</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">3.2 Fatores de Risco de Cárie e Fluorterapia Tópica (Bochecho, Gel e Verniz)</div>
+    <div class="card">
+      <div class="card-title">Polarização e Indicadores de Risco</div>
+      <p><b>Polarização da cárie:</b> Cerca de <b>75% a 80%</b> das superfícies cariadas concentram-se em <b>25% das crianças</b>. Principais indicadores/fatores de risco:</p>
+      <ul>
+        <li><b>Biológicos bucais:</b> Mancha branca ativa, experiência prévia/passada de cárie, defeitos de esmalte, biofilme visível, apinhamento.</li>
+        <li><b>Biológicos gerais:</b> Medicamentos pediátricos noturnos com sacarose; doenças crônicas/fármacos que reduzem fluxo salivar (TDAH, anti-histamínicos, broncodilatadores, expectorantes).</li>
+        <li><b>Comportamentais e ambientais:</b> Mamadeira &gt; 2 anos, amamentação noturna em livre demanda sem higiene, doces &gt; 2x/dia entre refeições, ausência de supervisão &lt; 8 anos, <b>baixa escolaridade materna</b>, baixa renda e acesso tardio motivado por dor.</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Comparativo: Bochecho, Gel/Espuma e Verniz Fluoretado</div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Método</th><th>Concentração e Redução</th><th>Indicações e Técnica Clínica / Coletiva</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><b>Bochecho Fluoretado</b></td>
+              <td><b>NaF 0,05%</b> (225–230 ppm, diário) ou <b>NaF 0,2%</b> (900–910 ppm, semanal/quinzenal).<br>Limite ANVISA: 1.500 ppm.<br>Redução média: <b>27%</b> (forte ação interproximal).</td>
+              <td><b>Contraindicado para &lt; 6 anos</b> (crianças de 3–5 anos ingerem 10–20%; &ge; 6 anos ingerem &le; 10%). Duração <b>1 min</b>. Coletivo semanal: mín <b>25 aplicações/ano</b>; copo <b>5 mL</b> (6–7 anos) ou <b>10 mL</b> (&gt; 7 anos), ou almotolia. Substituído no SUS nos anos 1990 pela escovação supervisionada.</td>
+            </tr>
+            <tr>
+              <td><b>Gel / Espuma (APF)</b></td>
+              <td><b>1,23% FFA (12.300 ppm F)</b>.<br>Redução individual: <b>19% a 37%</b>.<br>Não causa fluorose (baixa frequência: 2–4x/ano).</td>
+              <td>Médio/alto risco e populações isoladas. Moldeira: <b>2,5 g gel</b> / <b>1,5 g espuma</b> (versão 1 min reduz tempo de cadeira e ingestão vs 4 min). Escova coletiva: <b>0,6 g</b> (ervilha), 30s por hemiarco (2 min total), máx 6 crianças/supervisor, cuspir sem enxaguar. Reversão intensiva: <b>4 sem seguidas &rarr; 2x no 2º mês &rarr; 1x no 3º mês</b>.</td>
+            </tr>
+            <tr>
+              <td><b>Verniz Fluoretado</b></td>
+              <td><b>2,26% NaF (22.600 ppm F)</b>.<br>Redução dentes permanentes: <b>38% a 46%</b>.</td>
+              <td><b>Única APF recomendada para &lt; 6 anos</b> (dispensa moldeira, mínima deglutição). Alto risco, manchas brancas ativas, hipersensibilidade, aparelhos ortodônticos, fissuras profundas. Técnica: escovação prévia, secagem + isolamento relativo, microbrush, contato com saliva, <b>dieta macia e não escovar por pelo menos 4 horas</b>. Repetir 2–4x/ano.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">3.3 Toxicidade Aguda dos Fluoretos</div>
+    <div class="important">
+      <span class="important-label">Parâmetros Toxicológicos Agudos (Memorização Obrigatória)</span>
+      <ul>
+        <li><b>DPT — Dose Provavelmente Tóxica:</b> <span class="code-badge">5 mg F / kg</span> (gera sintomas de intoxicação aguda: dor abdominal, náusea, vômito seguido de sialorreia).</li>
+        <li><b>DST — Dose Seguramente Tolerada:</b> <span class="code-badge">8 a 16 mg F / kg</span></li>
+        <li><b>DCL — Dose Certamente Letal:</b> <span class="code-badge">32 a 64 mg F / kg</span></li>
+      </ul>
+      <div class="table-wrap" style="margin-top:10px">
+        <table>
+          <thead>
+            <tr><th>Produto</th><th>Dose Usada</th><th>Quantidade para DPT (10 kg — 1 ano)</th><th>Quantidade para DPT (20 kg — 5 anos)</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Bochecho NaF 0,05% (230 ppm)</td><td>10 mL</td><td>215 mL</td><td>430 mL</td></tr>
+            <tr><td>Bochecho NaF 0,2% (910 ppm)</td><td>10 mL</td><td>55 mL</td><td>110 mL</td></tr>
+            <tr><td>Dentifrício 1.000 ppm</td><td>1 g</td><td>50 g</td><td>100 g</td></tr>
+            <tr><td>Gel profissional 1,23% (12.300 ppm)</td><td>2,5 mL</td><td><b>4 mL</b></td><td><b>8 mL</b></td></tr>
+            <tr><td>Verniz fluoretado (22.600 ppm)</td><td>0,5 mL</td><td><b>2 mL</b></td><td><b>4 mL</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+</div>
+</body>
+</html>
