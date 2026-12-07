@@ -3098,6 +3098,7 @@ body.light-mode .tour-spotlight-target {
       <button class="sub-header-back" onclick="showScreen('estudo-screen')" aria-label="Voltar">← Estudar</button>
       <div class="sub-header-title"><i class="ph ph-brain" style="color:#ec4899"></i> Tutor IA</div>
       <div class="sub-header-desc">Assistente especializado em Saúde Coletiva I</div>
+      <div class="prova-switcher inline-prova-switcher" style="display:flex;margin-top:1rem;background:transparent;border:none;padding:0;gap:8px"></div>
     </div>
     <div class="tutor-wrap">
       <div class="tutor-messages" id="tutor-messages">
@@ -3147,14 +3148,14 @@ body.light-mode .tour-spotlight-target {
         <button class="mode-info-btn" onclick="event.stopPropagation();showModeInfo('study')" title="Como funciona?">?</button>
         <div class="mode-card-icon" style="color:#818cf8"><i class="ph ph-cards"></i></div>
         <div class="mode-card-title">Flashcards</div>
-        <div class="mode-card-desc">Estudo ativo com perguntas abertas. Salve seu progresso.</div>
+        <div class="mode-card-desc" id="estudo-study-desc">Estudo ativo com perguntas abertas. Salve seu progresso.</div>
       </div>
       <div class="mode-card" onclick="showScreen('map-screen');initMap()" style="border-color:rgba(91,156,246,0.22);grid-column:1/-1" onmouseover="this.style.borderColor='var(--info)'" onmouseout="this.style.borderColor='rgba(91,156,246,0.22)'">
         <div class="mode-badge" style="background:var(--info-dim);color:var(--info);border:1px solid rgba(91,156,246,0.2)"><i class="ph ph-map-trifold"></i> Mapa</div>
         <button class="mode-info-btn" onclick="event.stopPropagation();showModeInfo('map')" title="Como funciona?">?</button>
         <div class="mode-card-icon" style="color:#5b9cf6"><i class="ph ph-graph"></i></div>
         <div class="mode-card-title">Mapa Conceitual</div>
-        <div class="mode-card-desc">Visualize como os 21 conceitos dos 3 temas se interconectam.</div>
+        <div class="mode-card-desc" id="estudo-map-desc">Visualize como os 21 conceitos dos 3 temas se interconectam.</div>
       </div>
       <!-- MATERIAL DA AULA -->
       <div class="mode-card" onclick="showScreen('material-screen')" style="border-color:rgba(245,166,35,0.22);grid-column:1/-1" onmouseover="this.style.borderColor='rgba(245,166,35,0.6)'" onmouseout="this.style.borderColor='rgba(245,166,35,0.22)'">
@@ -9636,6 +9637,10 @@ function _refreshProvaUI(){
   _renderThemeLabels();
   _renderNavTopicPills();
   _renderStudyFilterLabels();
+  const mapDesc=document.getElementById('estudo-map-desc');
+  if(mapDesc&&Array.isArray(MAP_CONCEPTS))mapDesc.textContent=`Visualize como os ${MAP_CONCEPTS.length} conceitos dos 3 temas se interconectam.`;
+  const studyDesc=document.getElementById('estudo-study-desc');
+  if(studyDesc&&Array.isArray(STUDY_CARDS))studyDesc.textContent=`Estudo ativo com ${STUDY_CARDS.length} flashcards abertos. Salve seu progresso.`;
 }
 
 function _renderProvaSwitcher(){
@@ -18613,16 +18618,58 @@ function saveTutorHistory(h){
   setCache(_provaCacheKey('tutor_history'),h.slice(-30));
 }
 
+let _tutorWelcomeEl=null;
+function _getTutorSuggestionsForProva(provaId){
+  const map={
+    p1:[
+      'Explique o princípio da universalidade',
+      'Diferença entre equidade e igualdade',
+      'Resumo da Lei 8.080 e 8.142',
+      'Compare CAPs, IAPs, INPS e INAMPS em tabela'
+    ],
+    p2:[
+      'Compare atribuições de TSB, ASB e ACS em tabela',
+      'Os 5 níveis de prevenção de Leavell & Clark',
+      'Diferença entre PAS, PACS, PSF e ESF',
+      'Especialidades obrigatórias do CEO'
+    ],
+    p3:[
+      'Compare Transversal, Coorte e Caso-Controle em tabela',
+      'Diferença entre CPO-D, ceo-d, CPO-S e ICDNT',
+      'Diagnóstico diferencial de Fluorose, HMI e Cárie',
+      'Códigos do CPI, PIP e Sonda OMS Trinity'
+    ],
+    p4:[
+      'Compare Mutano, Dextrano, Levano e PIC em tabela',
+      'Tabela de pH crítico (5,5 / 6,3 / 4,5) e ação do CaF2',
+      'Diferença entre Controle Operacional e Heterocontrole',
+      'Compare Bochecho, Gel e Verniz + Toxicidade (DPT)'
+    ]
+  };
+  return map[provaId]||map.p1;
+}
+
 function initTutorScreen(){
   _tutorHistory=loadTutorHistory();
   const msgs=document.getElementById('tutor-messages');if(!msgs)return;
-  /* Clear except welcome message */
-  const welcome=document.getElementById('tutor-welcome');
+  _tutorWelcomeEl=_tutorWelcomeEl||document.getElementById('tutor-welcome');
   msgs.innerHTML='';
-  if(welcome)msgs.appendChild(welcome);
+  if(_tutorWelcomeEl){
+    const meta=PROVAS[currentProva]||PROVAS.p1;
+    const topics=(meta.pillLabels||[]).join(', ');
+    const bubbleContent=_tutorWelcomeEl.querySelector('.tutor-bubble-content');
+    if(bubbleContent){
+      bubbleContent.innerHTML=`Olá! Sou o Tutor IA da S.C.I. Estou pronto para ajudar com suas dúvidas da <strong>${meta.label}</strong> (${topics}).<br><br>Como posso te ajudar hoje?`;
+    }
+    const sugWrap=_tutorWelcomeEl.querySelector('.tutor-suggestions');
+    if(sugWrap){
+      sugWrap.innerHTML=_getTutorSuggestionsForProva(currentProva).map(q=>`<button class="tutor-sug" onclick="_tutorSuggest(this)">${q}</button>`).join('');
+    }
+    _tutorWelcomeEl.style.display=_tutorHistory.length>0?'none':'';
+    msgs.appendChild(_tutorWelcomeEl);
+  }
   /* Render saved history */
   _tutorHistory.forEach(m=>_tutorRenderBubble(m.role,m.content,false));
-  if(_tutorHistory.length>0&&welcome)welcome.style.display='none';
   _tutorScrollBottom();
 }
 
